@@ -1,0 +1,46 @@
+
+[
+roll two die 10 times. how many times did you get a 7?
+do this 10 times.
+what is the average number of times you got a 7?
+(add up the total number of times you got a 7 and divide by 10.)
+The theoretical value of this is ~ 1.667.
+]
+
+main [s4]
+
+s4 [ // says how many times the sum of 7 comes up in 10 rolls
+
+ int n,i,roll,success,j,stot,avg,avg1,noisy
+
+ printf("%cs4.tc - lrb - 11/30/26%c",10,10)
+ printf("%ctype 0 for quiet output, 1 for detailed output : ",10)
+ noisy=gn
+
+ printf("%cseed please (e.g. 813) : ",10)
+ seed=last=gn
+ printf("%c",10)
+
+ while (j<10) [ // outer while
+
+  success=0
+  i=0
+
+  while (i<10) [ // inner while
+
+   roll=random(1,6)+random(1,6)
+   if (noisy) printf("roll # %d   sum = %d%c",i,roll,10)
+   if (roll==7) success=success+1
+   i=i+1
+   ] // end of inner while
+
+  printf("%c%d 7(s) were/was rolled.%c%c",10,success,10,10)
+  stot=stot+success
+  j=j+1
+  ] // end of outer while
+
+ avg=stot/10;avg1=stot%10
+ printf("%caverage number of times 7s show up in 10 rolls was %d.%d",10,avg,avg1)
+ printf("%c",10)
+ ]
+
