@@ -5,16 +5,15 @@ do this s times.
 what is the average number of times you got a 7?
 (add up the total number of times you got a 7 and divide by s.)
 The theoretical value of this is 10*(1/6) which equals 5/3 or in decimal 1.66667.
-We generalize this below ...
+We generalize this below (using new variable choice).
 ]
 
-main [ // how many times the sum of 7 comes up in 10 rolls of fair dice
+main [ // how many times the sum of choice comes up in 10 rolls of fair dice
 
- int n,i,roll,success,j,stot,avg,avg1,noisy,s,choice
+ int i,roll,success,j,stot,avg,avg1,noisy,s,choice
  printf("%cs4a.tc - lrb - 12/3/26%c",10,10)
  printf("%ctype 0 for quiet output, 1 for detailed output : ",10)
  noisy=gn
-// s=100 // # of simulations (hardcoded)
  printf("%cseed please (e.g. 813) : ",10)
  seed=last=gn
  printf("%croll sum to track : 2 .. 12 : ",10)
