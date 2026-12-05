@@ -15,25 +15,22 @@ main [ // how many times the sum of choice comes up in 10 rolls of fair dice
  int i,roll
  int j,k
  int avg,avg1
- int noisy,s
+ int s
  int choices(14) // 2s, 3s, ... 12s - we "waste" choices(0) and choices(1)
  printf("%cs4b.tc - lrb - 12/5/26%c",10,10)
- printf("%ctype 0 for quiet output, 1 for detailed output : ",10)
- noisy=gn
  printf("%cseed please (e.g. 813) : ",10)
  seed=last=gn
  printf("%csimulations to run, e.g. 1000 : ",10)
  s=gn
- int unit;unit=fopen("s4b.out","w");fpn_ns(s,unit);fputc(10,unit)
+ int unit
+ unit=fopen("s4b.out","w");fpn_ns(s,unit);fputc(10,unit)
  printf("%c",10)
  while (j<s) [ // main loop
   i=0
   while (i<10) [ // inner loop
    roll=random(1,6)+random(1,6)
-   if (noisy) [
-    printf("roll # %d   sum = %d%c",i,roll,10)
-    fpn_ns(roll,unit);fputc(10,unit)
-    ]
+   printf("roll # %d   sum = %d%c",i,roll,10)
+   fpn_ns(roll,unit);fputc(10,unit)
    choices(roll)=choices(roll)+1
    i=i+1
    ] // end inner loop
@@ -46,6 +43,7 @@ main [ // how many times the sum of choice comes up in 10 rolls of fair dice
   printf("%c",10)
   roll=roll+1
   ]
- fclose(unit);printf("%cs4b.out written!%c",10,10)
+ fclose(unit)
+ printf("%cs4b.out written!%c",10,10)
  ]
 
