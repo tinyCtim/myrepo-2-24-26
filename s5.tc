@@ -1,0 +1,27 @@
+
+// roll 2 standard die s times. how many times did you get a 2? a 3? ... a 12? 
+
+main [
+ int roll,j,k,s,choices(12),unit
+ printf("%cs5c.tc - lrb - 12/6/26%c",10,10)
+ printf("%cseed please (e.g. 813) : ",10);seed=last=gn
+ printf("%csimulations to run, e.g. 1000000 : ",10);s=gn
+ unit=fopen("s5.out","w");fpn_ns(s,unit);fputc(10,unit)
+ printf("%c",10)
+ while (j<s*10) [
+  roll=random(1,6)+random(1,6)
+  printf("roll # %d   sum = %d%c",j,roll,10)
+  fpn_ns(roll,unit);fputc(10,unit)
+  choices(roll)=choices(roll)+1
+  j=j+1
+  ]
+ roll=2
+ while (roll<=12) [ // report results
+  printf("%cthe average number of times %ds showed up in 10 rolls was ",10,roll)
+  printf("%d.%d",(choices(roll))/s,(choices(roll))%s)
+  roll=roll+1
+  ]
+ fclose(unit)
+ printf("%cs5.out written!%c",10,10)
+ ]
+
