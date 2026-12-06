@@ -16,7 +16,7 @@ main [ // how many times the sum of choice comes up in 10 rolls of fair dice
  int j,k
  int avg,avg1
  int s
- int choices(14) // 2s, 3s, ... 12s - we "waste" choices(0) and choices(1)
+ int choices(12) // 2s, 3s, ... 12s - we "waste" choices(0) and choices(1)
  printf("%cs4b.tc - lrb - 12/5/26%c",10,10)
  printf("%cseed please (e.g. 813) : ",10)
  seed=last=gn
