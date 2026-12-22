@@ -1,0 +1,75 @@
+00,+000               WE NOW PROMPT
+01,+000               FOR AN UPPER
+02,+000               LIMIT
+03,+164     L    NL
+04,-864     PC
+05,+165     L    LU
+06,-865     PC
+07,+166     L    LL
+08,-866     PC
+09,+167     L    LQ
+10,-867     PC
+11,+168     L    LS
+12,-868     PC
+13,+700     RD        GET UPPER LIMIT
+14,+273     ST   N1
+15,+163     L    ON
+16,+269     ST   J1   J <- 1
+17,+363     A    ON
+18,+274     ST   A1   A(1) <- 2
+19,+800     PT        PRINT 2, FIRST
+20,+363     A    ON   PRIME
+21,+271     ST   I1   I <- 3
+22,+163  IL L    ON   I LOOP
+23,+270     ST   K1   K <- 1
+24,+160  KL L    LA   K LOOP
+25,+370     A    K1   LOAD A
+26,+463     S    ON
+27,+228     ST   L1
+28,+000  L1 DS        AC  <- A(K)
+29,+272     ST   SV   SAVE IT
+30,+171     L    I1
+31,+672     D    SV
+32,+572     M    SV
+33,+671     D    I1
+34,-254     BRP  BI   IF I/A(K)=
+35,+172     L    SV   INT(I/A(K))
+36,+572     M    SV   THEN BUMP I
+37,+471     S    I1
+38,-244     BRP  BJ   IF A(K) > SQR(I)
+39,+170     L    K1   THEN BUMP J
+40,+363     A    ON
+41,+270     ST   K1   K <- K+1
+42,+469     S    J1
+43,-524     BRNP KL
+44,+169  BJ L    J1   BUMP J
+45,+363     A    ON
+46,+269     ST   J1   J <- J+1
+47,+161     L    SA   LOAD STORE A
+48,+369     A    J1
+49,+463     S    ON
+50,+253     ST   L2
+51,+171     L    I1   AC  <- I
+52,+800     PT        PRINT I, PRIME
+53,+000  L2 DS        A(J) <- I
+54,+171  BI L    I1   BUMP I BY 2
+55,+362     A    TW
+56,+271     ST   I1   I <- I + 2
+57,+473     S    N1
+58,-522     BRNP IL
+59,+900     STOP      STOP
+60,+174  LA L    A1   LOAD A
+61,+274  SA ST   A1   STORE A
+62,+002  TW DW   +002 THE VALUE 2
+63,+001  ON DW   +001 THE VALUE 1
+64,+010  NL DW   +010
+65,+085  LU DW   +085 U 
+66,+076  LL DW   +076 L
+67,+063  LQ DW   +063 ?
+68,+032  LS DW   +032 SPACE
+69,+000  J1 DS        J
+70,+000  K1 DS        K
+71,+000  I1 DS        I
+72,+000  SV DS        SAVE AREA
+73,+000  N1 DS        UPPER LIMIT
+74,+000  A1 DS        ARRAY A STARTS HERE
