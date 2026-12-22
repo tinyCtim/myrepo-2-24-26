@@ -1,13 +1,13 @@
 
                            HARBRAD Documentation
 
-Note: "HARBRAD" comes from Mark Harris and my efforts to teach assembly 
-language programming to undergraduates. It is a make believe language for a 
-make believe computer. An assembler and interpreter are provided, so you can 
-actually run programs written in HARBRAD. Not very big ones, but, then 
-again, "Smaller *Is* Better." - Lee Bradley
+Note: "HARBRAD" comes from Mark Harris and my efforts to teach assembly
+language programming to undergraduates. It is a make believe language
+for a make believe computer. An assembler and interpreter are provided,
+so you can actually run programs written in HARBRAD. Not very big ones,
+but, then again, "Smaller *Is* Better." - Lee Bradley
 
-Here's a program written in 'HARBRAD' Machine Language.  
+Here's a program written in 'HARBRAD' Machine Language.
 
      00,+700
      01,+299
@@ -16,19 +16,19 @@ Here's a program written in 'HARBRAD' Machine Language.
      04,+800
      05,+900
 
-It reads a number (+700 is a code for "read the number typed into the 
-computer and put it into a place called A, the Accumulator".) It stores 
-(+299) a copy of the Accumulator into the 99th location of the  computer's 
-"Memory."  A second number is read (+700.) The number in location 99 is 
-added (+399) to the Accumulator and the sum is printed (+800.) The program 
-stops when it sees the code +900.
+It reads a number (+700 is a code for "read the number typed into the
+computer and put it into a place called A, the Accumulator".) It stores
+(+299) a copy of the Accumulator into the 99th location of the
+computer's "Memory."  A second number is read (+700.) The number in
+location 99 is added (+399) to the Accumulator and the sum is printed
+(+800.) The program stops when it sees the code +900.
 
-When programs are written in "High Level Languages" like Pascal or Basic, 
-before the computer can run them, they have to be changed into codes much 
-like the example above.
+When programs are written in "High Level Languages" like Pascal or
+Basic, before the computer can run them, they have to be changed into
+codes much like the example above.
 
-The HARBRAD interpreter HRUN allows you to RUN programs such as the 
-one shown above. Consider the following program:
+The HARBRAD interpreter HRUN allows you to RUN programs such as the one
+shown above. Consider the following program:
 
      10 '
      20 PRINT "Boy makes good on baseball cards!"
@@ -40,12 +40,12 @@ one shown above. Consider the following program:
      80 IF S>25 THEN PRINT 100+5*(S-25)
      90 IF S<=25 THEN PRINT 3*S
 
-Here's a story to go along with it.  Each day of the week (thus the loop 
-uses a 7) Ned, a bubble gum card collector, enters into the computer the 
-number of baseball cards he's collected from bubble gum purchases. At the 
-end of the week, his friend Ted gives him 3 cents per card if there were 25 
-or fewer collected. If more than 25 were collected, he gets a buck (100 
-cents) plus a nickel for each card over the 25 he collected.
+Here's a story to go along with it.  Each day of the week (thus the loop
+uses a 7) Ned, a bubble gum card collector, enters into the computer the
+number of baseball cards he's collected from bubble gum purchases. At
+the end of the week, his friend Ted gives him 3 cents per card if there
+were 25 or fewer collected. If more than 25 were collected, he gets a
+buck (100 cents) plus a nickel for each card over the 25 he collected.
 
 Here's the same program in our machine code.
 
@@ -83,22 +83,23 @@ Here's the same program in our machine code.
      29,+003     TH DW   +003 3 CENTS
      30,+005     FV DW   +005 5 CENTS
 
-It's often easier to solve a problem by first writing out your approach in 
-English.  Then write it in Symbolic Code. Finally, translate the L's to 
-+1's etc. Any instruction that refers to a memory location symbolically is 
-resolved by finding what location ended up with the symbolic label. For 
-example,
+It's often easier to solve a problem by first writing out your approach
+in English.  Then write it in Symbolic Code. Finally, translate the L's
+to +1's etc. Any instruction that refers to a memory location
+symbolically is resolved by finding what location ended up with the
+symbolic label. For example,
 
         L    CT
 
 at location 16 becomes
 
-     +125 
+     +125
 
-because the symbolic label CT ended up as the name for memory location 25.
+because the symbolic label CT ended up as the name for memory location
+25.
 
-The instructions have two parts, what they do (Add to the Accumulator, 
-STore a copy of the contents of the Accumulator, if the Accumulator is 
+The instructions have two parts, what they do (Add to the Accumulator,
+STore a copy of the contents of the Accumulator, if the Accumulator is
 Positive, then BRanch etc.) and what they do it to.
 
 For example, in the instruction
@@ -107,22 +108,22 @@ For example, in the instruction
 
 +2 means STore Accumulator and 89 is where to STore it.
 
-HRUN does the interpreting (ie. RUNs the program.) It reads in an .HBO 
-(HARBRAD Object) program and then runs it. This .HBO file could be the 
-result of a hand assembly or it could be the output of HASM, the 
-HARBRAD Assembler.
+HRUN does the interpreting (ie. RUNs the program.) It reads in an .HBO
+(HARBRAD Object) program and then runs it. This .HBO file could be the
+result of a hand assembly or it could be the output of HASM, the HARBRAD
+Assembler.
 
-In this program, 100 memory locations are represented by an array MEMORY. The 
-defined functions FNOC (OpCode) and FNOD (OperanD) split the machine codes 
-into the "what" and "to what" parts. PC contains the location of the 
-next instruction to be carried out, usually the one just past the one 
-currently being carried out.
+In this program, 100 memory locations are represented by an array
+MEMORY. The defined functions FNOC (OpCode) and FNOD (OperanD) split the
+machine codes into the "what" and "to what" parts. PC contains the
+location of the next instruction to be carried out, usually the one just
+past the one currently being carried out.
 
-The remaining code carries out the instructions. PC gets updated during 
-each execution cycle. Here's a table which summarizes the HARBRAD Machine 
-Language codes.
+The remaining code carries out the instructions. PC gets updated during
+each execution cycle. Here's a table which summarizes the HARBRAD
+Machine Language codes.
 
-+1xx	Load the Accumulator with a copy of Memory location xx 
++1xx	Load the Accumulator with a copy of Memory location xx
 +2xx	STore the Accumulator with a copy of Memory location xx
 +3xx	Add to the Accumulator the number in Memory location xx
 +4xx	Subtract from the Accumulator the number in Memory location xx
@@ -139,25 +140,27 @@ Language codes.
 -5xx	BRanch if Accumulator is Not Positive
 -6xx	BRanch if Accumulator is Not Negative
 -7xx	BRanch if Accumulator is Not Zero
+-8xx	Print the Character that is in the Accumulator
+-9xx	Available
 
-Note: HARBRAD is an INTEGER machine. Therefore, the Divide instruction only 
-gives you the whole number part of the quotient. ie. 5/2 = 2. This fact can 
-be taken advantage of (and is in the two sample programs PRIMES and 
-COCONUT.)
+Note: HARBRAD is an INTEGER machine. Therefore, the Divide instruction
+only gives you the whole number part of the quotient. ie. 5/2 = 2. This
+fact can be taken advantage of (and is in the two sample programs PRIMES
+and COCONUT.)
 
                 Assembler Directives ("Pseudo Operations")
 
-?xxx    DW   ?xxx  define word. ? is + or -. xxx is decimal literal to put 
+?xxx    DW   ?xxx  define word. ? is + or -. xxx is decimal literal to put
                    at current location.
-+000    DS         define a storage location  
++000    DS         define a storage location
                    allocate.
 
-Note: It should be mentioned that the HARBRAD assembler is pretty 
-primitive. You need to use the following instruction format, *exactly*, or 
-it won't work! The numbers at the top are print positions ("card columns".) 
-LB is a one or two character label, OPCD is an up to 4 character operation 
-code, OPND is an up to 4 character operand. Comments may be placed anywhere 
-from print position 14 on.
+Note: It should be mentioned that the HARBRAD assembler is pretty
+primitive. You need to use the following instruction format, *exactly*,
+or it won't work! The numbers at the top are print positions ("card
+columns".) LB is a one or two character label, OPCD is an up to 4
+character operation code, OPND is an up to 4 character operand. Comments
+may be placed anywhere from print position 14 on.
 
               111 1
      12 4567 9012 4
@@ -174,8 +177,9 @@ examples:
      SV DW   +007 7 DAYS IN A WEEK 
      DL DS   01   DAYS LEFT AREA   
 
-Programming involves solving two kinds of problems. The "easier" of the two 
-is *syntactic*. Spell the codes correctly, put them in the right print 
-positions, etc. The "harder" of the two is *algorithmic*. Get your logic 
-right! Programming can be extremely difficult and debugging can take many 
-many hours.
+Programming involves solving two kinds of problems. The "easier" of the
+two is *syntactic*. Spell the codes correctly, put them in the right
+print positions, etc. The "harder" of the two is *algorithmic*. Get your
+logic right! Programming can be extremely difficult and debugging can
+take many many hours.
+
