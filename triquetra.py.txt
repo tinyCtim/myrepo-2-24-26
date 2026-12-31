@@ -1,0 +1,26 @@
+import math
+import turtle
+
+screen = turtle.Screen()
+screen.bgcolor("white")
+
+pen = turtle.Turtle()
+pen.speed(0)
+pen.pensize(4)
+pen.color("#1b5e20")
+pen.penup()
+
+scale = 60  # Adjusts the overall size of the knot
+steps = 360
+
+for i in range(steps + 1):
+    t = (2 * math.pi * i) / steps
+    x = scale * (math.sin(t) + 2 * math.sin(2 * t))
+    y = scale * (math.cos(t) - 2 * math.cos(2 * t))
+    
+    pen.goto(x, y)
+    if i == 0:
+        pen.pendown()
+
+pen.hideturtle()
+turtle.done()
